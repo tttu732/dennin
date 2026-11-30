@@ -1,1 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dentaku Ninja | Slash the numbers with your calculator.</title>
+<link rel="artifact-thumbnail" href="../img/ogp.jpg">
+<!-- OGP：自サーバーに置くときは og:url と og:image を https:// から始まる絶対URLに書き換えてください -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dentaku Ninja">
+<meta property="og:title" content="Dentaku Ninja | Slash the numbers with your calculator.">
+<meta property="og:description" content="Dentaku Ninja is a Japanese-style action game where your calculator is your weapon. Key in the number coming at you and slash it with &quot;=&quot;.">
+<meta property="og:url" content="https://example.com/en/">
+<meta property="og:image" content="https://example.com/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dentaku Ninja. White Ninja Reina and a calculator LCD">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="../index.html"><link rel="alternate" hreflang="en" href="index.html">
+<meta name="description" content="Dentaku Ninja is a Japanese-style action game where your calculator is your weapon. Key in the number coming at you and slash it with &quot;=&quot;.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 墨と和紙のゲーム告知。勢いはあるが静かな余白、言葉は短く
+   IDEA: 1980年代のゲーム電卓の取扱説明書を、和紙に墨で刷ったもの
+   PICTURE: 朱の日輪を背にしたレイナと、右から数字が迫る横長の7セグ液晶
+   COLOUR and TYPE: 和紙 #EEE8DA と墨 #141216、朱 #C8202F の日輪、桃 #E8357A は押せる所だけ。Yuji Boku の筆、Zen Kaku Gothic、7セグ
+   LAYOUT: 見出しの一字（斬・撃・式…）を大きな筆文字の柱にして、本文と画面写真を左右に振る */
+@font-face{font-family:"DSEG7";src:url(data:font/ttf;base64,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) format("truetype");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#EEE8DA,#141216);--bg2:light-dark(#E2D9C4,#1E1B21);--ink:light-dark(#141216,#ECE5D6);--soft:light-dark(#4A4550,#B7AFA0);--shu:#C8202F;--momo:light-dark(#C81E63,#F0559A);--lcd:#B7C1A4;--seg:#1C2316}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;font-weight:500;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+html{overflow-x:clip}
+a{color:inherit}
+.brush{font-family:"Yuji Boku",serif;font-weight:400}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+/* ヘッダー */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px)}
+header .logo{font-size:26px;text-decoration:none;line-height:1}
+nav{display:flex;gap:18px;overflow-x:auto;margin-left:auto;font-size:14px;font-weight:700}
+nav a{text-decoration:none;flex:none;padding:10px 2px}
+nav a:hover{color:var(--momo)}
+/* キービジュアル */
+.kv{position:relative;overflow:hidden;padding:clamp(24px,4vw,56px) max(5vw,18px) 0}
+.kv .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:24px;align-items:end;min-height:620px}
+.sun{position:absolute;width:min(520px,66vw);aspect-ratio:1;border-radius:50%;background:var(--shu);left:56%;top:40px;transform:translateX(-50%)}
+.ridge{position:absolute;left:-5vw;right:-5vw;bottom:140px;height:120px;background:color-mix(in srgb,var(--ink) 10%,transparent);clip-path:polygon(0 70%,12% 30%,24% 55%,38% 10%,52% 50%,64% 25%,80% 60%,92% 35%,100% 55%,100% 100%,0 100%)}
+.kv .copy{position:relative;z-index:1;align-self:center;padding-bottom:120px}
+.kv .tag{font-size:clamp(22px,2.6vw,30px);line-height:1.4;margin:0 0 18px}
+.kv .lead{max-width:24em;color:var(--soft);margin:0 0 26px}
+.reina{position:relative;justify-self:center;z-index:0;width:min(380px,100%);margin-bottom:-10px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.18))}
+.title{position:relative;align-self:start;justify-self:end;writing-mode:vertical-rl;font-size:clamp(64px,8vw,112px);line-height:1.05;margin:0;letter-spacing:.05em}
+.title small{display:block;font:700 13px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.4em;writing-mode:horizontal-tb;margin-top:14px;text-align:center}
+.star{position:absolute;right:12%;bottom:220px;width:84px;animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:10px 22px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;box-shadow:0 5px 0 color-mix(in srgb,var(--ink) 55%,#000)}
+.cta .sub{font-size:12px;opacity:.75;display:block;font-weight:500}
+.cta:focus-visible,nav a:focus-visible,.faq summary:focus-visible{outline:3px solid var(--momo);outline-offset:3px}
+.status{display:inline-block;margin-left:10px;font-size:13px;color:var(--shu);font-weight:700}
+/* 迫る液晶 */
+.lcdband{position:relative;background:#1C1B20;padding:18px max(5vw,18px);border-top:3px solid #09080B}
+.lcd{max-width:1180px;margin:0 auto;background:linear-gradient(var(--lcd),#9DA88B);border:2px solid #0B0A0D;border-radius:8px;height:92px;position:relative;overflow:hidden;display:flex;align-items:center}
+.lcd .in{font:64px/1 DSEG7,monospace;color:var(--seg);padding:0 18px;flex:none;width:200px;text-align:right;border-right:3px solid var(--seg)}
+.lcd .ghost,.lcd .run{position:absolute;left:236px;right:16px;font:64px/92px DSEG7,monospace;white-space:nowrap;overflow:hidden}
+.lcd .ghost{color:rgba(28,35,22,.09)}
+.lcd .run{color:var(--seg);animation:march 9s steps(18) infinite}
+@keyframes march{from{transform:translateX(60%)}to{transform:translateX(-30%)}}
+.lcd .hint{position:absolute;left:236px;top:4px;z-index:1;font:13px/1 DotGothic16,monospace;color:var(--seg)}
+/* 各節 */
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.sec.rev>.shot,.sec.rev>.duo{order:-1}
+.kanji{font-size:clamp(88px,11vw,150px);line-height:1;margin:0 0 6px;color:var(--ink)}
+.kanji+h2{font-size:clamp(26px,3vw,36px);line-height:1.3;margin:0 0 18px;text-wrap:balance}
+.sec p{max-width:34em;margin:0 0 14px}
+.sec ol{padding-left:1.3em;margin:0 0 14px}
+.sec li{margin:4px 0}
+.shot{justify-self:center;width:min(300px,78vw);border-radius:28px;border:8px solid #141216;overflow:hidden;box-shadow:0 24px 40px rgba(0,0,0,.22);background:#141216}
+.alt{background:var(--bg2)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.mode{border-radius:12px;padding:14px 16px;background:#1C1B20;color:#EEE8DA}
+.mode b{display:block;font-size:17px}
+.mode .disp{margin:10px 0 8px;border-radius:6px;padding:8px 12px;text-align:right;color:#1C2316;background:linear-gradient(#B7C1A4,#9DA88B)}
+.mode .seg7{font:32px/1.2 DSEG7,monospace}
+.mode .dot{font:26px/1.3 DotGothic16,monospace}
+.mode small{color:#B7AFA0}
+.ninja{position:relative}
+.duo{position:relative;justify-self:center}.duo .kuro{position:absolute;right:-120px;bottom:-30px;width:170px;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+/* 着せ替え */
+.skins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.sk{border-radius:16px;padding:12px 10px 12px;border:2px solid;position:relative;overflow:hidden}
+.sk .d{height:30px;border-radius:5px;border:1.5px solid;font:20px/27px DSEG7,monospace;text-align:right;padding:0 8px}
+.sk .k{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}
+.sk .k i{height:18px;border-radius:5px;border:1px solid rgba(0,0,0,.25)}
+.sk p{margin:8px 0 0;font-weight:700;font-size:14px;text-align:center}
+.grp{font-weight:700;margin:28px 0 0;font-size:15px;color:var(--soft)}
+/* バッテリー */
+.gauge{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
+.gauge .bar{display:flex;gap:4px;padding:4px;border:2px solid var(--ink);border-radius:4px;width:min(320px,70vw)}
+.gauge .bar i{flex:1;height:16px;background:var(--ink)}
+.gauge .bar i.off{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.gauge .bar i.plus{background:var(--momo)}
+.gauge .cap{width:8px;height:30px;border-radius:4px;background:var(--ink)}
+.gauge b{font:26px/1 DSEG7,monospace}
+/* あらすじ */
+.story{background:#141216;color:#EEE8DA;position:relative;overflow:hidden}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.tate{writing-mode:vertical-rl;font-size:clamp(17px,2vw,22px);line-height:2;margin:0 auto;letter-spacing:.08em;display:inline-block;text-align:start}
+.tate .st{display:block;margin-left:1.1em}
+.tate .st:last-child{margin-left:0}
+.tate .ln{display:block;white-space:nowrap}
+.tate em{font-style:normal;color:#F0559A;font-weight:700}
+.story img{width:min(320px,70vw);justify-self:center;opacity:.9}
+.hanko{display:inline-block;background:var(--shu);color:#EEE8DA;padding:8px 6px;border-radius:3px;font-size:26px;line-height:1.1;writing-mode:vertical-rl;transform:rotate(-6deg);margin-top:16px}
+/* 配信・サポート */
+.dl{text-align:center}
+.dl h2{font-size:clamp(32px,4vw,48px);margin:0 0 10px}
+.dl p{color:var(--soft);margin:0 0 24px}
+.faq{max-width:760px;margin:0 auto}
+.faq h2{font-size:clamp(26px,3vw,34px);margin:0 0 18px}
+.faq details{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.faq details p{margin:0 0 14px;color:var(--soft)}
+.contact{margin-top:26px;padding:16px 18px;border-radius:12px;background:var(--bg2)}
+footer{background:#0C0A0E;color:#CFC8BA;padding:40px max(5vw,18px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center}
+footer img{width:150px}
+footer nav{margin:0;font-size:14px}
+footer small{width:100%;color:#8F8878}
+@media(max-width:860px){
+ .lcd .hint{left:150px}
+ .kv .wrap{grid-template-columns:minmax(0,1fr) auto;min-height:0}
+ .kv .copy{grid-column:1/-1;order:3;padding:0 0 28px}
+ .reina{width:min(300px,70vw)}
+ .star{right:4%;bottom:auto;top:268px;width:50px}
+ .ridge{bottom:0}
+ .sec,.story .wrap{grid-template-columns:minmax(0,1fr)}
+ .sec.rev>.shot,.sec.rev>.duo{order:0}
+ .skins{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lcd .in{width:120px;font-size:44px}.lcd .ghost,.lcd .run{left:150px;font-size:44px}
+ .duo .kuro{width:110px;right:-50px}
+}
+@media(max-width:600px){nav{display:none}.pair{grid-template-columns:minmax(0,1fr)}.tate{font-size:16px;line-height:1.9}.tate .st{margin-left:.8em}}
+@media(prefers-reduced-motion:reduce){.star,.lcd .run{animation:none}.lcd .run{transform:none}html{scroll-behavior:auto}}
+.langsw{display:flex;gap:8px;flex:none}
+.langsw a{display:block;width:32px;height:32px;border-radius:50%;padding:2px;border:2px solid transparent;opacity:.5}
+.langsw a[aria-current]{border-color:currentColor;opacity:1}
+.langsw a:hover,.langsw a:focus-visible{opacity:1}
+.langsw svg{display:block;width:100%;height:100%}
+@media(max-width:600px){.langsw{margin-left:auto}}
+.tag.en,h2.en{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;letter-spacing:.01em}
+.title small.en-sub{letter-spacing:.25em;line-height:1.5}
+.story-en{max-width:30em;margin:0 auto;text-align:left;font-size:clamp(17px,1.6vw,20px);line-height:1.8}
+.story-en p{margin:0 0 1.1em}
+.story-en em{font-style:normal;color:#F0559A;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo brush" href="#top">電卓忍者</a>
+ <nav aria-label="On this page">
+  <a href="#zan">How to Play</a><a href="#modes">Two Modes</a><a href="#skins">Skins</a><a href="#story">Story</a><a href="#support">Support</a>
+ </nav>
+ <span class="langsw"><a href="../index.html" lang="ja" aria-label="日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#fff" stroke="rgba(0,0,0,.25)"/><circle cx="12" cy="12" r="5.3" fill="#BC002D"/></svg></a><a href="index.html" lang="en" aria-label="English" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="c"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#c)"><rect width="24" height="24" fill="#fff"/><rect y="0.00" width="24" height="1.85" fill="#B22234"/><rect y="3.69" width="24" height="1.85" fill="#B22234"/><rect y="7.38" width="24" height="1.85" fill="#B22234"/><rect y="11.08" width="24" height="1.85" fill="#B22234"/><rect y="14.77" width="24" height="1.85" fill="#B22234"/><rect y="18.46" width="24" height="1.85" fill="#B22234"/><rect y="22.15" width="24" height="1.85" fill="#B22234"/><rect width="12" height="12.92" fill="#3C3B6E"/></g><circle cx="12" cy="12" r="11.5" fill="none" stroke="rgba(0,0,0,.25)"/></svg></a></span>
+</div></header>
 
+<main id="top">
+<section class="kv" aria-label="Dentaku Ninja">
+ <div class="sun" aria-hidden="true"></div><div class="ridge" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="copy">
+   <p class="tag en">Slash the numbers<br>with your calculator.</p>
+   <p class="lead">An ink-painted Japanese action game played on a real calculator&rsquo;s wide LCD and keys. Key in a number, press &ldquo;=&rdquo;, and White Ninja Reina slashes it clean through.</p>
+   <a class="cta" href="#download"><span>Coming soon to the App Store<span class="sub">For iPhone / Free with ads</span></span></a>
+  </div>
+  <img class="reina" src="../img/reina.png" alt="Reina, a kunoichi with a white ponytail and white ninja clothes, carrying a sword" width="560" height="1013">
+  <h1 class="title brush">電卓忍者<small class="en-sub">DENTAKU<br>NINJA</small></h1>
+  <img class="star" src="../img/shuriken.png" alt="" aria-hidden="true">
+ </div>
+</section>
+
+<div class="lcdband" aria-hidden="true">
+ <div class="lcd"><span class="in">7</span><span class="ghost">888888888888888888</span><span class="run">7 3 9 12 7 46 5 8 31 2</span><span class="hint">INCOMING▶</span></div>
+</div>
+
+<section class="band" id="zan"><div class="wrap sec">
+ <div>
+  <p class="kanji brush" aria-hidden="true">斬</p>
+  <h2>Key in the same number. Strike with &ldquo;=&rdquo;.</h2>
+  <p>Numbers march in from the right of the LCD, one step at a time. Key in the same number and press &ldquo;=&rdquo;, and a bold brushstroke slash cuts down the nearest match.</p>
+  <ol>
+   <li>Read the incoming number and key it in</li>
+   <li>Slash with &ldquo;=&rdquo;. A wrong number is a miss, and the next ones come faster</li>
+   <li>If the row reaches the ▶ on the left, you lose a life. You have three</li>
+  </ol>
+  <p>Keep slashing without a miss to build a combo. Every 5 combo unleashes a cross slash and a taiko drum hit, and brush lettering dances under the LCD.</p>
+ </div>
+ <img class="shot" src="../img/en/zan.jpg" alt="Basic Mode, the moment a number is slashed. An ink slash crosses the LCD" width="540" height="1173">
+</div></section>
+
+<section class="band alt" id="ninja"><div class="wrap sec rev">
+ <div class="ninja">
+  <p class="kanji brush" aria-hidden="true">撃</p>
+  <h2>Drive off the Black Ninja with commands.</h2>
+  <p>Now and then a ninja from the Black Village appears and flashes a command on the top line of the LCD. Press the keys in order, like &ldquo;1 2 + 7 =&rdquo;, to drive them off. Mistype and you start over; run out of time and you lose a life.</p>
+  <p>The finishing blow: a flurry of eight shuriken, then slashes from three directions.</p>
+ </div>
+ <div class="duo"><img class="shot" src="../img/en/ninja.jpg" alt="The Black Ninja appears and a command is shown on the top line of the LCD" width="540" height="1173"><img class="kuro" src="../img/kuro.png" alt="" aria-hidden="true"></div>
+</div></section>
+
+<section class="band" id="modes"><div class="wrap sec">
+ <div>
+  <p class="kanji brush" aria-hidden="true">式</p>
+  <h2>Basic and Scientific: two LCDs.</h2>
+  <div class="pair">
+   <div class="mode"><b>Basic Mode</b><div class="disp seg7">46</div><small>7-segment LCD. Slash with the same number. Later stages bring two- and three-digit numbers.</small></div>
+   <div class="mode"><b>Scientific Mode</b><div class="disp dot">√49　2³　sin30</div><small>Dot-matrix LCD. Equations march in. Enter the answer to slash.</small></div>
+  </div>
+  <p>In Scientific Mode, the Black Ninja&rsquo;s commands use function keys like √ and x². The first time you play either mode, a short training session (tutorial) shows you the ropes.</p>
+ </div>
+ <img class="shot" src="../img/en/func.jpg" alt="Scientific Mode. Equations line up on the dot-matrix LCD" width="540" height="1173">
+</div></section>
+
+<section class="band alt" id="skins"><div class="wrap">
+ <p class="kanji brush" aria-hidden="true">装</p>
+ <h2 style="font-size:clamp(26px,3vw,36px);line-height:1.3;margin:0 0 14px">Restyle your calculator. Four Japanese, four Cyber.</h2>
+ <p style="max-width:40em;margin:0">Each skin changes everything: the body pattern, the key colors and glow, even the LCD. Watch one video ad to unlock one skin. Skins apply to the game and to the calculator.</p>
+ <p class="grp">Japanese</p><div class="skins" id="wa"></div>
+ <p class="grp">Cyber</p><div class="skins" id="edm"></div>
+</div></section>
+
+<section class="band" id="calc"><div class="wrap sec rev">
+ <div>
+  <p class="kanji brush" aria-hidden="true">算</p>
+  <h2>A real calculator, too.</h2>
+  <p>Use the same calculator from the game for everyday math. Basic calculates in the order you press, and repeated &ldquo;=&rdquo; repeats the last operation. Scientific takes whole expressions: √, squares and cubes, factorials, log, ln, trig (degrees), π, parentheses and Ans.</p>
+  <p>Your favorite skin, for everyday math.</p>
+ </div>
+ <img class="shot" src="../img/en/calc.jpg" alt="A calculation on the Scientific calculator with the Urushi Lacquer skin" width="540" height="1173">
+</div></section>
+
+<section class="band alt" id="battery"><div class="wrap sec">
+ <div>
+  <p class="kanji brush" aria-hidden="true">巻</p>
+  <h2>The Scroll Battery and the Secret Art: Ink Reversal Strike.</h2>
+  <p>Each play uses 20 of the Scroll Battery, which refills by 1 every minute (up to 100 on its own). Basic and Scientific have separate gauges.</p>
+  <div class="gauge" aria-label="Scroll Battery 80"><span class="cap"></span><span class="bar" id="g1"></span><span class="cap"></span><b>80</b></div>
+  <p>Can&rsquo;t wait? Watch one video ad. The Dennin Secret Art flips the screen and fills the battery up to 200.</p>
+  <div class="gauge" aria-label="Scroll Battery 200"><span class="cap"></span><span class="bar" id="g2"></span><span class="cap"></span><b style="color:var(--momo)">200</b></div>
+  <p style="font-size:14px;color:var(--soft)">Ads play only when you choose to refill the battery or unlock a skin.</p>
+ </div>
+ <img class="shot" src="../img/en/home.jpg" alt="The home screen. Scroll Battery gauges sit under each mode" width="540" height="1173">
+</div></section>
+
+<section class="band story" id="story"><div class="wrap">
+ <div>
+  <div class="story-en">
+   <p>Reina, a young kunoichi in training, was raised in the White Village.</p>
+   <p>In the spring she turned fourteen, she passed the <em>Dennin</em> exam she had dreamed of since she was little.</p>
+   <p>The <em>Battle of Monochrome Ink</em> has raged with the Black Village for over a thousand years.</p>
+   <p>Calculator in hand, she now heads into her <em>first battle</em>.</p>
+  </div>
+  <span class="hanko brush">合格</span>
+ </div>
+ <img src="../img/reina.png" alt="" aria-hidden="true" width="560" height="1013">
+</div></section>
+
+<section class="band dl" id="download">
+ <p class="kanji brush" aria-hidden="true" style="margin:0 auto 4px">陣</p>
+ <h2 class="en">To battle.</h2>
+ <p>Coming soon to the App Store. For iPhone. Free with ads.</p>
+ <a class="cta" href="#support"><span>Coming soon to the App Store<span class="sub">Stay tuned for the release</span></span></a>
+</section>
+
+<section class="band alt" id="support"><div class="faq">
+ <h2>Support</h2>
+ <details><summary>I can&rsquo;t hear any sound</summary><p>Sound won&rsquo;t play while your iPhone is in Silent Mode. In the app&rsquo;s Settings you can turn BGM, sound effects and vibration on or off separately.</p></details>
+ <details><summary>I don&rsquo;t have enough Scroll Battery</summary><p>It refills by 1 every minute, and you can play once it reaches 20. Tap &ldquo;+&rdquo; next to a gauge on the home screen and watch an ad to refill it to 200.</p></details>
+ <details><summary>The ad won&rsquo;t load</summary><p>Please try again somewhere with a good connection. If no ads are available at the moment, please wait a while and try again.</p></details>
+ <details><summary>Can I move my data to a new iPhone?</summary><p>Best scores, Scroll Battery and unlocked skins are stored only on your device. There is no transfer feature.</p></details>
+ <details><summary>I want to see the tutorial again</summary><p>Open Settings &gt; Tutorial to replay the Basic or Scientific tutorial. It doesn&rsquo;t use any Scroll Battery.</p></details>
+ <div class="contact">
+  <b>Contact</b>
+  <p style="margin:6px 0 0">Swipaholic Games<br>Email: to be added before launch</p>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <img src="../img/swipaholic.png" alt="Swipaholic Games" width="360" height="147">
+ <nav aria-label="Legal">
+  <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="#support">Support</a>
+ </nav>
+ <small>© 2026 Swipaholic Games. App Store is a service mark of Apple Inc.</small>
+</div></footer>
+
+<script>
+{
+ const SK=[
+  {g:'wa',n:'Urushi Lacquer',b:['#7A1A18','#2A0809'],e:'#1A0505',l:'#D9C9A0',s:'#2A1608',lb:'#C9A04A',kn:'#1B1112',ko:'#3A0E10',eq:'#C9A04A',kb:'rgba(216,178,90,.55)',t:'#F1E4C8'},
+  {g:'wa',n:'Cherry Blizzard',b:['#F8E6EA','#E4B5C1'],e:'#C88E9B',l:'#F6EEF0',s:'#5B2A36',lb:'#B85A72',kn:'#FFFBF8',ko:'#B85A72',eq:'#E2557A',kb:'rgba(120,50,70,.25)',t:'#5B2A36'},
+  {g:'wa',n:'Indigo Waves',b:['#2A4C7E','#14274A'],e:'#0B1630',l:'#CFD9E4',s:'#0F2142',lb:'#0B1630',kn:'#F2EFE6',ko:'#2F4F80',eq:'#D46A3A',kb:'rgba(10,20,40,.35)',t:'#E8EEF6'},
+  {g:'wa',n:'Gold Screen',b:['#E6C676','#A9802C'],e:'#6E5218',l:'#E9E2CB',s:'#2A1E08',lb:'#6E5218',kn:'#1A1714',ko:'#3A2A12',eq:'#B5241E',kb:'rgba(0,0,0,.35)',t:'#2A1E08'},
+  {g:'edm',n:'Neon',b:['#0B0E1A','#050509'],e:'#00F0FF',l:'#03141A',s:'#3CF6FF',lb:'#00F0FF',kn:'#0E1220',ko:'#141026',eq:'#FF2BD6',kb:'#00D8F0',t:'#7CF9FF',glow:'#00F0FF'},
+  {g:'edm',n:'Synthwave',b:['#2B0F4A','#6A1B6E','#E2582E'],e:'#FF7A3D',l:'#170A2B',s:'#FF6EC7',lb:'#FF7A3D',kn:'#241040',ko:'#3C145E',eq:'#FF7A3D',kb:'#FF3D9A',t:'#FFD3F0',glow:'#FF3D9A'},
+  {g:'edm',n:'Acid',b:['#141810','#070805'],e:'#B6FF1A',l:'#0A0D06',s:'#B6FF1A',lb:'#B6FF1A',kn:'#151A10',ko:'#B6FF1A',eq:'#FF2E63',kb:'#B6FF1A',t:'#D8FF5A',glow:'#B6FF1A'},
+  {g:'edm',n:'Hologram',b:['#C9F0FF','#E9D4FF','#FFD6EC','#D9FFF1'],e:'#9A8BD8',l:'#E9EEF5',s:'#4A2F8C',lb:'#9A8BD8',kn:'#FFFFFF',ko:'#8E7CF0',eq:'#FF7AC8',kb:'rgba(90,70,180,.25)',t:'#3A2E6E'}
+ ];
+ const keys=s=>[s.ko,s.ko,s.ko,s.ko,s.kn,s.kn,s.kn,s.ko,s.kn,s.kn,s.kn,s.eq].map((c,i)=>'<i style="background:'+c+';border-color:'+s.kb+(s.glow&&(i===11||i%4===3)?';box-shadow:0 0 6px '+s.glow:'')+'"></i>').join('');
+ const card=s=>'<div class="sk" style="background:linear-gradient('+s.b.join(',')+');border-color:'+s.e+(s.glow?';box-shadow:0 0 12px '+s.glow+'66':'')+'"><div class="d" style="background:'+s.l+';border-color:'+s.lb+';color:'+s.s+'">880</div><div class="k">'+keys(s)+'</div><p style="color:'+s.t+'">'+s.n+'</p></div>';
+ for(const g of ['wa','edm']) document.getElementById(g).innerHTML=SK.filter(s=>s.g===g).map(card).join('');
+ const bar=(v)=>Array.from({length:10},(_,i)=>{const on=Math.min(v,100)>=(i+1)*10,plus=Math.max(0,v-100)>=(i+1)*10;return '<i class="'+(plus?'plus':on?'':'off')+'"></i>'}).join('');
+ document.getElementById('g1').innerHTML=bar(80);
+ document.getElementById('g2').innerHTML=bar(200);
+}
+</script>
+</body>
+</html>

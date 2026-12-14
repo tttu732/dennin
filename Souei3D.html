@@ -13,10 +13,25 @@ body{display:grid;place-items:center;font:600 17px 'Yu Gothic',sans-serif}
 @keyframes pulse{from{opacity:.4}to{opacity:1}}
 aside{display:none;text-align:center;color:#f8dab0;font:700 14px sans-serif;position:fixed;top:14%;letter-spacing:.12em;pointer-events:none}
 @media (orientation:portrait) and (pointer:coarse){aside{display:block}}
+#denninPromo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.77777778vh);width:min(100vw,177.77777778dvh);aspect-ratio:16/9;pointer-events:none;container-type:inline-size;z-index:2}
+#denninPromo[hidden]{display:none}
+#denninPromo .notice{position:absolute;inset:auto 3.7% 3.8%;height:14%;display:flex;align-items:center;justify-content:space-between;gap:1.4%;padding:0 1.7% 0 3.1%;color:#fff7e9;background:linear-gradient(108deg,#17111dfc 0%,#20121df7 72%,#381517fc);box-shadow:inset .48cqw 0 #e73726,inset 0 1px #deb678,inset 0 -1px #deb678,0 .4cqw 1.6cqw #09040b64;clip-path:polygon(0 0,100% 0,99.1% 100%,0 100%)}
+#denninPromo p{margin:0;white-space:nowrap;font:bold min(2.34vw,4.16vh)/1.3 'Yu Mincho','Hiragino Mincho ProN',serif;font-size:2.34cqw;letter-spacing:.02em}
+#denninPromo strong{color:#ffda91;font-size:1.11em}
+#denninLink{pointer-events:auto;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:.62em;flex:0 0 27%;height:68%;color:white;text-decoration:none;background:#b9251d;clip-path:polygon(5.5% 0,100% 0,94.5% 100%,0 100%);font:bold min(2.06vw,3.66vh)/1.2 'Yu Gothic','Hiragino Kaku Gothic ProN',sans-serif;font-size:2.06cqw;white-space:nowrap}
+#denninLink svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2.2}
+#denninLink:hover,#denninLink:focus-visible,#denninLink.selected{background:#ffdb94;color:#321021;box-shadow:inset 0 0 0 .17cqw #fff2c4}
+#denninLink:active{background:#fff1ce}
 </style>
 </head>
 <body>
 <canvas width="1600" height="900" id="stage" tabindex="0" aria-label="電卓忍者 外伝 双影一閃。上下キーでモード選択、Enterで決定、Cで技表。">JavaScript と Canvas に対応したブラウザで開いてください。</canvas>
+<section id="denninPromo" hidden aria-label="電卓忍者のお知らせ">
+ <div class="notice">
+  <p id="denninInfo">iOSゲームアプリ<strong>「電卓忍者」</strong>を近日配信予定です！</p>
+  <a id="denninLink" href="https://tttu732.github.io/dennin/" target="_blank" rel="noopener noreferrer" aria-label="電卓忍者の公式サイトを見る（新しいタブで開く）" aria-describedby="denninInfo">公式サイトを見る<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ </div>
+</section>
 <div id="boot">双影一閃　　準備中</div><aside>横画面でのプレイを推奨します</aside>
 <script>
 'use strict';
@@ -1510,10 +1525,9 @@ function designRig(){
 
 const lastPoses=new WeakMap();
 const ease=x=>x*x*(3-2*x),ramp=(t,a,b)=>ease(loc(t,a,b));
-function limb(m,id,s,e,len1,len2,pole,ref){
+function hingePoint(s,e,len1,len2,pole){
  forge.hinge(...s,...e,len1,len2,...pole);
- let j=[heap[1400010],heap[1400011],heap[1400012]];
- m[id]=along(s,j,ref,len1);m[id+1]=along(j,e,ref,len2);return j
+ return [heap[1400010],heap[1400011],heap[1400012]]
 }
 // Fixed 120 Hz dynamics in local space. The two pinned chains deform the
 // sculpted rest shapes, so hair and cloth have different mass and stiffness.
@@ -1551,12 +1565,12 @@ function uploadDrape(p,bones){
 }
 function targets(p,time,win,age){
  let state=p.state,c=p.c,act=p.m,id=act?.id,t=time*.109+(c?2.4:0),wind=sin(time*.095+c),breath=sin(t),walk=p.walk||0,q={h:78+2.1*breath-(c?5:0),x:-4,lean:.13+(c?.08:0)+.014*breath,yaw:.9+(c?.21:0),pel:.78,head:1.22,tilt:.06,roll:0,pony:.34,tail:.11,
- foot0:[-44,9,13],foot1:[37,9,-11],toe0:-.22,toe1:1.32,bend0:0,bend1:0,
+ foot0:[-44,9,13],foot1:[37,9,-11],toe0:.81,toe1:1.68,bend0:0,bend1:0,
  hand0:[28,46,14],hand1:[49,36+breath*1.8,-9],blade:[0,0,0],knee:0};
  if(c){q.hand0=[24,39+2*breath,16];q.hand1=[50,33,-7];q.foot0=[-51,9,14];q.foot1=[39,9,-11]}
  function to(o,t=1){for(let k in o)q[k]=Array.isArray(o[k])?blend(q[k],o[k],t):mix(q[k],o[k],t)}
  let crouch=p.low||action(p,'sweep');
- if(crouch)to({h:39,x:-11,lean:.57,hand0:[28,33,13],hand1:[48,18,-7],foot0:[-51,12,14],foot1:[33,9,-13],bend0:.31,knee:1,tail:-.13});
+ if(crouch)to({h:39,x:-11,lean:.57,hand0:[28,33,13],hand1:[48,18,-7],foot0:[-51,12,14],foot1:[33,9,-13],toe0:.56,toe1:1.88,bend0:.21,knee:1,tail:-.13});
  if(walk&&!crouch){
   let a=sin(p.phase),b=cos(p.phase);
   to({h:75-3*abs(a),x:walk*4,lean:.15+.12*walk,yaw:.93+.21*a,foot0:[-32-a*19,9+max(0,b)*10,12],foot1:[31+a*19,9-min(0,b)*10,-11],hand0:[18+6*a,42+3*b,14],hand1:[45-8*a,34,-10]})
@@ -1582,7 +1596,7 @@ function targets(p,time,win,age){
  }
  if(state==='down'){
   let get=ramp(age,17,30);
-  to({h:15+3*sin(age*.42)*max(0,1-age*.1),lean:0,roll:1.49,tilt:.21,yaw:1.31,head:1.07,pel:1.15,foot0:[-3,-78,15],foot1:[8,-72,-12],bend0:1.06,bend1:1.45,hand0:[-4,5,35],hand1:[-2,57,-38],tail:.7,pony:1.07},1-get)
+  to({h:15+3*sin(age*.42)*max(0,1-age*.1),lean:0,roll:1.49,tilt:.21,yaw:1.31,head:1.07,pel:1.15,foot0:[-2,-66,15],foot1:[1,-61,-12],toe0:1.24,toe1:1.73,bend0:.32,bend1:.58,hand0:[6,-3,24],hand1:[-2,57,-38],tail:.7,pony:1.07},1-get)
  }
  let weapon=0,angle=0;
  if(act&&id!=='parry'&&!win){
@@ -1593,8 +1607,8 @@ function targets(p,time,win,age){
    lead({yaw:1.15,lean:.1,hand1:[26,41,-6]},{x:9,lean:id==='low'?.72:.28,yaw:.33,hand1:[76,id==='low'?16:43,0],hand0:[22,40,15]})
   }else if(id==='kick'||id==='airK'||id==='sweep'){
    let low=id==='sweep',air=id==='airK';
-   lead({lean:.26,yaw:.36,h:low?40:76,foot0:[1,low?12:56,17],foot1:[26,9,-8],hand0:[45,48,9]},
-    {x:14,h:low?32:air?75:83,pel:2.44,lean:low?-.91:-.54,yaw:1.79,foot0:[94,low?11:air?32:106,4],foot1:[low?-39:-9,9,-11],toe0:1.55,bend0:low?.04:air?.42:-.22,hand0:[-46,14,22],hand1:[16,41,-15],tilt:.21})
+   lead({lean:.26,yaw:.36,h:low?40:76,foot0:[1,low?12:56,17],foot1:[26,9,-8],toe0:1.21,toe1:1.82,bend0:low?.18:.17,hand0:[45,48,9]},
+    {x:14,h:low?32:air?75:83,pel:2.44,lean:low?-.91:-.54,yaw:1.79,foot0:[low?100:air?91:102,low?11:air?32:106,4],foot1:[low?-39:-9,9,-11],toe0:1.55,toe1:low?2.58:2.04,bend0:low?.04:air?.24:-.85,hand0:[-62,9,25],hand1:[16,41,-15],tilt:.21})
   }else if(id==='throw'){
    lead({lean:.47,hand0:[31,29,15]},{x:14,lean:.39,yaw:1.59,hand0:[61,33,3],hand1:[59,41,-7]});
    if(p.hit){
@@ -1618,7 +1632,7 @@ function targets(p,time,win,age){
     let sweep=ramp(age,start-4,start+4);
     lead({lean:-.12,x:-16,yaw:.21,hand0:[-43,61,13],hand1:[32,40,-12]}, {x:13,h:67,yaw:1.64+sweep*1.19,lean:.49,hand0:[75-31*sweep,54-38*sweep,29-61*sweep],hand1:[-11,26,-27],tail:-.13,foot0:[-38,14,15],bend0:.47});angle=.48+sweep*1.54
    }
-   if(act.special===4)to({h:56,hand0:[31,55,6],hand1:[29,54,-3],lean:.33,yaw:1.19},ramp(age,0,6)*(1-ramp(age,10,19)))
+   if(act.special===4)to({h:56,hand0:[31,55,6],hand1:[37,32,-11],lean:.33,yaw:1.19},ramp(age,0,6)*(1-ramp(age,10,19)))
   }
  }
  if(win)to({x:0,h:86,lean:.01,yaw:.39,head:.64,hand0:[-21,-6,12],hand1:[23,46,17],foot0:[-27,9,11],foot1:[27,9,-6],tilt:.16},ramp(age,0,18));
@@ -1650,7 +1664,7 @@ function clip26(p){
    if(['kick','airK','sweep'].includes(m.id)){
     q.foot0[1]+=m.id==='sweep'?1.3*follow:9*windup-7*follow;
     q.foot0[2]+=17*windup-16*follow;
-    q.toe1+=follow*.47;
+    q.toe1+=follow*(m.id==='sweep'?.13:.23);
    }else if(['slash','helm','airH','rush','cross'].includes(m.id)){
     q.hand0[1]+=5*windup-9*follow;q.hand0[2]-=11*follow;
     frame.angle+=follow*.33
@@ -1696,6 +1710,50 @@ function sample26(clip,u){
  for(let k in b.q)q[k]=Array.isArray(b.q[k])?b.q[k].map((v,n)=>hermite(a.q[k][n],v,c.q[k][n],d.q[k][n])):hermite(a.q[k],b.q[k],c.q[k],d.q[k]);
  return {q,angle:hermite(a.angle,b.angle,c.angle,d.angle),weapon:clamp(hermite(a.weapon,b.weapon,c.weapon,d.weapon),0,1)}
 }
+// Solve in fighter space (+X toward the opponent). Mirror exactly once at the root.
+// Preserve the plane of each hinge as the wrist/ankle travels through its arc.
+function kneeAim(hip,ankle,yaw,side,floorY,vertical){
+ const delta=sub(ankle,hip),distance=hypot(...delta),axis=norm(delta);
+ const forward=[sin(yaw),0,cos(yaw)];
+ const project=v=>sub(v,times(axis,dot(v,axis)));
+ const lateral=norm(cross(axis,vertical));
+ const up=norm(project(vertical));
+ // At full chamber, smoothly follow the upward knee arc through horizontal.
+ const lift=ramp(dot(delta,forward),6,34)*ramp(axis[1],-.82,-.15);
+ let pole=norm(project(plus(forward,[0,1.65*lift,0])));
+ if(hypot(...pole)<.5)pole=up;
+ // In a low stance the rear knee must clear the floor. Rotate in its bend
+ // plane rather than translating the knee or moving a planted foot.
+ const arc=sqrt(max(0,42*42-distance*distance*.25));
+ const minY=floorY+13.7-dot(plus(hip,ankle),vertical)*.5;
+ const available=arc*dot(up,vertical);
+ if(available>.01&&arc*dot(pole,vertical)<minY){
+  const v=clamp(minY/available,-.999,.999);
+  const s=abs(dot(pole,lateral))>.0001?Math.sign(dot(pole,lateral)):Math.sign(lateral[2])*side;
+  pole=plus(times(up,v),times(lateral,s*sqrt(1-v*v)))
+ }
+ return pole
+}
+function solveArm(bone,j,sh,goal,guard,frontal){
+ const i=11+3*j,out=j?-1:1;
+ const delta=sub(goal,sh),len=hypot(...delta);
+ const dir=len>.0001?times(delta,1/len):[0,-1,0];
+ const wrist=plus(sh,times(dir,clamp(len,17,52.72)));
+ // In side view the elbow belongs below the reaching hand, or behind a
+ // lowered hand. The lateral offset keeps each elbow outside its own ribs.
+ let planar=frontal?[0,-dir[2],dir[1]]:[dir[1],-dir[0],0];
+ let across=hypot(...planar);
+ if(across<.0001)planar=[-1,0,0];else planar=times(planar,1/across);
+ const side=norm(cross(dir,planar));
+ const flare=.28+.20*ramp(frontal?-dir[2]:-dir[0],.05,.82)+.17*ramp(-dir[1],.18,.91)-.09*guard;
+ const pole=norm(plus(planar,times(side,-out*flare)));
+ const dorsal=norm(times(cross(pole,dir),out));
+ const elbow=hingePoint(sh,wrist,28,25,pole);
+ bone[i]=along(sh,elbow,dorsal,28);
+ bone[i+1]=along(elbow,wrist,dorsal,25);
+ const finger=plus(wrist,sub(wrist,elbow));
+ bone[i+2]=along(wrist,finger,dorsal)
+}
 function rig(p,time,win=false,modelView=false){
  if(p.portrait)return designRig();
  const age=p.age,state=p.state,c=p.c,act=p.m,id=act?.id,t=time*.109+(c?2.4:0),wind=sin(time*.095+c);
@@ -1738,20 +1796,24 @@ function rig(p,time,win=false,modelView=false){
  bone[3]=M(T3(...apply3(bone[2],[-1,10,-11])),ry(gaze+.23+.07*wind),rx(q.pony+.08*sin(t-.71)));
  bone[4]=M(T3(...apply3(body,[0,49,-9])),ry(1.4+.14*wind),rx(-q.tail+.087*wind));
  bone[18]=M(hips,rx(.08+.06*wind));
+ const vertical=[sin(q.roll),cos(q.roll),0];
  for(let j=0;j<2;j++){
   let d=j?1:-1,i=5+j*3,anchor=apply3(hips,[8.22*d,0,0]),foot=sub(q['foot'+j],[q.x,q.h,0]),sh=apply3(body,[d*17,45,0]),palm=q['hand'+j];
-  const raise=(id==='kick'||id==='airK'||(p.y&&!p.toss&&!p.fall))?ramp(foot[1],-49,-11):0;
-  const pole=[1-.68*raise,1.68*raise,j?-.45:.56];
-  limb(bone,i,anchor,foot,42,42,pole,norm([1,0,j?-.34:.48]));
-  const flex=q['bend'+j],toe=q['toe'+j],pad=Math.max(0,9.89*cos(flex)+Math.max(18.2*sin(flex),-7.4*sin(flex)));
-  if(!p.y&&!p.toss&&state!=='down'&&abs(q.roll)<.5&&foot[1]+q.h<pad){
-   foot[1]=pad-q.h;limb(bone,i,anchor,foot,42,42,pole,norm([1,0,j?-.34:.48]))
+  const flex=q['bend'+j],toe=q['toe'+j],sole=M(ry(toe),rx(flex));
+  const grounded=!p.y&&!p.toss;
+  if(grounded){
+   // Project the sole onto the stage normal, even through a knockdown roll.
+   const x=dot(vertical,sole.slice(0,3)),y=dot(vertical,sole.slice(4,7)),z=dot(vertical,sole.slice(8,11));
+   const pad=max(9.891*y,-4*y)-5.55*z+hypot(7.55*x,12.77*z);
+   foot=plus(foot,times(vertical,max(0,pad-q.h-dot(foot,vertical))));
   }
-  bone[i+2]=M(T3(...foot),ry(toe),rx(flex));
-  let wrist=plus(sh,times(norm(sub(palm,sh)),min(53,hypot(...sub(palm,sh)))));
-  let elbow=limb(bone,11+3*j,sh,wrist,28,25,[-.53,-1,j?-1.37:1.38],[.12,.06,d*-1]);
-  let finger=plus(wrist,norm(sub(wrist,elbow)));
-  bone[13+3*j]=along(wrist,finger,[.26,.44,d]);
+  const pole=kneeAim(anchor,foot,toe,j?-1:1,grounded?-q.h:-999,vertical);
+  const knee=hingePoint(anchor,foot,42,42,pole);
+  const hingeAxis=norm(cross(sub(foot,anchor),pole));
+  bone[i]=along(anchor,knee,cross(hingeAxis,sub(knee,anchor)),42);
+  bone[i+1]=along(knee,foot,cross(hingeAxis,sub(foot,knee)),42);
+  bone[i+2]=M(T3(...foot),sole);
+  solveArm(bone,j,sh,palm,+(state==='block'||id==='parry'),modelView);
   if(!j)bone[17]=M(T3(...apply3(bone[13],[0,6,0])),rz(-angle),ry(1.2),S3(max(.00001,weapon)))
  }
  return bone.map(b=>M(root,b))
@@ -2502,7 +2564,7 @@ function battleEvent(kind,r){
  }else if(kind==='end'){
   sound('drum',.94);if(r.winner>=0)sound('loss'+r.ps[1-r.winner].c,1);
   shake=14;glint=9
- }else if(kind==='result'){sound('bell',.55);scene='result';cursor=0;uiTime=0}
+ }else if(kind==='result'){sound('bell',.55);transition('result',0)}
  else if(kind==='swing'){sound(r.m.rank>=3||r.m.id==='airH'?'blade':'swish',.32,r.m.rank===5?1.43:1.04+Math.random()*.18)}
  else if(kind==='super'){sound('bell',.8);sound('osu'+r.c,.9);glint=10}
  else if(kind==='vanish'){
@@ -2800,6 +2862,7 @@ function setup(){
  zone(707,140,844,674,()=>{cursor=0;command('right')})
 }
 function result(){
+ denninLink.classList.toggle('selected',cursor===3);
  let b=bout,i=b.winner,w=b.ps[i],c=w.c;
  g.drawImage(tex.frost,0,0,1600,900);rect(0,0,1600,900,'#15101994');
  g.drawImage(tex.poster,0,0,446,940,0,0,570,900);
@@ -3276,7 +3339,11 @@ function drawFrame(){
 }
 
 ;
-// Device layer and sound. No networking, permissions, downloads or web fonts.
+// The announcement is a native link so tap, Tab, Enter and the browser context menu work.
+const denninPromo=document.getElementById('denninPromo'),denninLink=document.getElementById('denninLink');
+function selectAnnouncement(){if(scene==='result')cursor=3}
+denninLink.addEventListener('focus',selectAnnouncement);
+denninLink.addEventListener('pointermove',selectAnnouncement);
 const canvas=document.getElementById('stage'),g=canvas.getContext('2d',{alpha:false}),tex={};
 let runGPU,surface;
 let impactCanvas=null,impactCtx;
@@ -3362,7 +3429,9 @@ function fullscreen(){
 }
 function transition(next,index=0){
  if(next!=='play'){photo.on=false;photo.grab=false}
- scene=next;cursor=index;uiTime=0;hotspots=[];resetHeld();updateVolume()
+ scene=next;cursor=index;uiTime=0;hotspots=[];resetHeld();updateVolume();
+ denninPromo.hidden=next!=='result';
+ if(denninPromo.hidden&&document.activeElement===denninLink)denninLink.blur()
 }
 function startMatch(){
  remember();stopVoice();transition('play');musicPlay(settings.music);bout=new Bout(settings,battleEvent)
@@ -3405,8 +3474,12 @@ function command(cmd){
   if(scene==='pause')return transition('play');
   return home()
  }
- let n=scene==='title'?5:scene==='setup'?menuRows().length+1:scene==='pause'?pauseItems().length:3;
- if(cmd==='up'||cmd==='down'){cursor=(cursor+dir+n)%n;return}
+ let n=scene==='title'?5:scene==='setup'?menuRows().length+1:scene==='pause'?pauseItems().length:scene==='result'?4:3;
+ if(cmd==='up'||cmd==='down'){
+  cursor=(cursor+dir+n)%n;
+  if(scene==='result'&&cursor!==3&&document.activeElement===denninLink)denninLink.blur();
+  return
+ }
  if(scene==='setup'){
   if(cursor===n-1){if(cmd==='ok')startMatch();return}
   let [, ,k,max]=menuRows()[cursor];settings[k]=(settings[k]+dir+max)%max;remember();
@@ -3431,6 +3504,7 @@ function command(cmd){
   if(cursor===4){kata.reference=true;kata.paused=true;kata.zoom=0;kata.angle=0;kata.c=settings.side;kataReset();transition('gallery');return}
   settings.mode=cursor;setupScreen()
  }else if(scene==='result'){
+  if(cursor===3){denninLink.click();return}
   if(!cursor){if(bout.o.demo)observe();else startMatch()}else if(cursor===1)setupScreen();else home()
  }
 }
@@ -3456,6 +3530,7 @@ function codeOf(e){return e.code.replace(/^Numpad([1-5])$/,'Digit$1').replace('N
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  let cd=codeOf(e),cmd=mapMenu[cd];
+ if(scene==='result'&&e.target===denninLink&&cursor===3&&cd==='Enter'){if(e.repeat)e.preventDefault();return}
  if(ready&&scene==='title'&&cd==='KeyO'&&!e.repeat){e.preventDefault();audioInit();observe();return}
  if(ready&&scene==='play'&&cd==='KeyZ'){e.preventDefault();if(!e.repeat)enterPhoto();return}
  if(ready&&scene==='play'&&photo.on){
